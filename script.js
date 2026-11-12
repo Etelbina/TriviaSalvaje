@@ -241,7 +241,7 @@
 //   return false;
 // }
 
-// Hito 3: categories, plant questions, images, and results.
+// Hito 4: add a shared countdown to the existing quiz and results flow.
 const welcomeForm = document.getElementById("welcomeForm");
 const nameInput = document.getElementById("name");
 const welcomeScreen = document.getElementById("welcome");
@@ -250,9 +250,45 @@ const greetingMessage = document.getElementById("greetingMessage");
 const animalsScreen = document.getElementById("animals");
 const plantsScreen = document.getElementById("plants");
 const finishScreen = document.getElementById("finish");
+const timerDisplay = document.getElementById("timer");
+const timerLength = 30;
 
 let correctAnswers = 0;
 let incorrectAnswers = 0;
+let secondsRemaining = timerLength;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  timerDisplay.textContent = "Tiempo restante: " + secondsRemaining + " s.";
+}
+
+function stopTimer() {
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function resetTimer() {
+  stopTimer();
+  secondsRemaining = timerLength;
+  timerDisplay.textContent = "";
+}
+
+function startTimer() {
+  resetTimer();
+  updateTimerDisplay();
+
+  timerInterval = setInterval(function () {
+    secondsRemaining--;
+    updateTimerDisplay();
+
+    if (secondsRemaining === 0) {
+      stopTimer();
+      showResults();
+    }
+  }, 1000);
+}
 
 welcomeForm.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -264,11 +300,13 @@ welcomeForm.addEventListener("submit", function (event) {
 document.getElementById("buttonAnimals").addEventListener("click", function () {
   greetingScreen.hidden = true;
   animalsScreen.hidden = false;
+  startTimer();
 });
 
 document.getElementById("buttonPlants").addEventListener("click", function () {
   greetingScreen.hidden = true;
   plantsScreen.hidden = false;
+  startTimer();
 });
 
 function setupQuestion(
@@ -296,6 +334,7 @@ function setupQuestion(
       document.getElementById(nextScreenId).hidden = false;
 
       if (isLastQuestion) {
+        resetTimer();
         showResults();
       }
       return;
@@ -337,6 +376,10 @@ function setupQuestion(
 
     button.textContent = isLastQuestion ? "Ver puntaje" : "Siguiente";
     form.dataset.answered = "true";
+
+    if (isLastQuestion) {
+      stopTimer();
+    }
   });
 }
 
@@ -398,6 +441,7 @@ setupQuestion(
 function showResults() {
   animalsScreen.hidden = true;
   plantsScreen.hidden = true;
+  finishScreen.hidden = false;
   document.getElementById("correctCount").textContent = correctAnswers;
   document.getElementById("incorrectCount").textContent = incorrectAnswers;
   document.getElementById("correctLabel").textContent =
@@ -411,6 +455,8 @@ function showResults() {
 }
 
 document.getElementById("buttonRestart").addEventListener("click", function () {
+  resetTimer();
+
   [
     "questionForm1",
     "questionForm2",
