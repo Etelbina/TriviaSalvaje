@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta
       name="description"
-      content="Trivia Salvaje: un proyecto creado en dupla durante el proceso de preadmisión de Laboratoria y revisitado individualmente para el portafolio, aprendiendo con IA."
-    />
-    <meta name="author" content="Etelbina Cañedo, Valeria Diaz" />
+      content="Trivia Salvaje: un proyecto creado en dupla durante el proceso de preadmisión de Laboratoria y revisitado individualmente para el portafolio, aprendiendo con IA.">
+    <meta name="author" content="Etelbina Cañedo, Valeria Diaz">
     <title>Trivia Salvaje</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <header>
@@ -17,18 +16,20 @@
         src="images/logo.png"
         alt="Trivia Salvaje"
         class="logo"
-      />
+      >
+      <p id="timer"></p>
     </header>
     <main>
-      <section id="welcome" class="welcome card">
+      <h1 class="visually-hidden">Trivia Salvaje</h1>
+      <div id="welcome" class="welcome card">
         <form id="welcomeForm">
-          <label class="lablebox" for="name">Ingresa tu nombre</label><br />
-          <input class="box" type="text" id="name" name="name" required />
+          <label class="lablebox" for="name">Ingresa tu nombre</label><br>
+          <input class="box" type="text" id="name" name="name" required>
           <button id="buttonWelcome" type="submit" class="button">Enviar</button>
         </form>
-      </section>
+      </div>
 
-      <section id="greeting" class="card" hidden>
+      <div id="greeting" class="card" hidden>
         <p id="greetingMessage" class="message" aria-live="polite"></p>
         <p>Elige una categoría:</p>
         <button id="buttonAnimals" type="button" class="button">
@@ -37,9 +38,9 @@
         <button id="buttonPlants" type="button" class="button">
           Plantas
         </button>
-      </section>
+      </div>
 
-      <section id="animals" hidden>
+      <div id="animals" hidden>
         <section id="first" class="first card">
           <h2>
             1. Vuelo de noche, duermo de día y nunca verás plumas, en el ala
@@ -51,7 +52,7 @@
             id="animalImage1"
             class="revealedImage"
             hidden
-          />
+          >
           <form id="questionForm1" class="questionForm">
             <input
               type="radio"
@@ -59,22 +60,22 @@
               name="question1"
               value="pinguino"
               required
-            />
-            <label for="answer1.1" class="answer">Pingüino</label> <br />
+            >
+            <label for="answer1.1" class="answer">Pingüino</label> <br>
             <input
               type="radio"
               id="answer1.2"
               name="question1"
               value="murcielago"
-            />
-            <label for="answer1.2" class="answer">Murciélago</label> <br />
+            >
+            <label for="answer1.2" class="answer">Murciélago</label> <br>
             <input
               type="radio"
               id="answer1.3"
               name="question1"
               value="gato"
-            />
-            <label for="answer1.3" class="answer">Gato</label> <br />
+            >
+            <label for="answer1.3" class="answer">Gato</label> <br>
             <p class="message" id="rightAnswer1" aria-live="polite" hidden></p>
             <button type="submit" class="button" id="buttonQuestion1">
               Enviar
@@ -93,7 +94,7 @@
             id="animalImage2"
             class="revealedImage"
             hidden
-          />
+          >
           <form id="questionForm2" class="questionForm">
             <input
               type="radio"
@@ -101,22 +102,22 @@
               name="question2"
               value="perro"
               required
-            />
-            <label for="answer2.1" class="answer">Perro</label> <br />
+            >
+            <label for="answer2.1" class="answer">Perro</label> <br>
             <input
               type="radio"
               id="answer2.2"
               name="question2"
               value="gallina"
-            />
-            <label for="answer2.2" class="answer">Gallina</label> <br />
+            >
+            <label for="answer2.2" class="answer">Gallina</label> <br>
             <input
               type="radio"
               id="answer2.3"
               name="question2"
               value="rana"
-            />
-            <label for="answer2.3" class="answer">Rana</label> <br />
+            >
+            <label for="answer2.3" class="answer">Rana</label> <br>
             <p class="message" id="rightAnswer2" aria-live="polite" hidden></p>
             <button type="submit" class="button" id="buttonQuestion2">
               Enviar
@@ -135,7 +136,7 @@
             id="animalImage3"
             class="revealedImage"
             hidden
-          />
+          >
           <form id="questionForm3" class="questionForm">
             <input
               type="radio"
@@ -143,31 +144,31 @@
               name="question3"
               value="elefante"
               required
-            />
-            <label for="answer3.1" class="answer">Elefante</label> <br />
+            >
+            <label for="answer3.1" class="answer">Elefante</label> <br>
             <input
               type="radio"
               id="answer3.2"
               name="question3"
               value="hipopotamo"
-            />
-            <label for="answer3.2" class="answer">Hipopótamo</label> <br />
+            >
+            <label for="answer3.2" class="answer">Hipopótamo</label> <br>
             <input
               type="radio"
               id="answer3.3"
               name="question3"
               value="jirafa"
-            />
-            <label for="answer3.3" class="answer">Jirafa</label> <br />
+            >
+            <label for="answer3.3" class="answer">Jirafa</label> <br>
             <p class="message" id="rightAnswer3" aria-live="polite" hidden></p>
             <button type="submit" class="button" id="buttonQuestion3">
               Enviar
             </button>
           </form>
         </section>
-      </section>
+      </div>
 
-      <section id="plants" hidden>
+      <div id="plants" hidden>
         <section id="firstPlant" class="first plant card">
           <h2>1. ¿Qué planta es?</h2>
           <img
@@ -175,14 +176,14 @@
             alt="Silueta de un tulipán"
             id="plantSilhouette1"
             class="silhouette"
-          />
+          >
           <img
             src="images/tulipan.png"
             alt="Tulipán"
             id="plantImage1"
             class="revealedImage"
             hidden
-          />
+          >
           <form id="plantQuestionForm1" class="questionForm">
             <input
               type="radio"
@@ -190,25 +191,25 @@
               name="plantQuestion1"
               value="tulipan"
               required
-            />
+            >
             <label for="plantAnswer1.1" class="answer">Tulipán</label>
-            <br />
+            <br>
             <input
               type="radio"
               id="plantAnswer1.2"
               name="plantQuestion1"
               value="gardenia"
-            />
+            >
             <label for="plantAnswer1.2" class="answer">Gardenia</label>
-            <br />
+            <br>
             <input
               type="radio"
               id="plantAnswer1.3"
               name="plantQuestion1"
               value="rosa"
-            />
+            >
             <label for="plantAnswer1.3" class="answer">Rosa</label>
-            <br />
+            <br>
             <p
               class="message"
               id="rightPlantAnswer1"
@@ -228,14 +229,14 @@
             alt="Silueta de un cactus"
             id="plantSilhouette2"
             class="silhouette"
-          />
+          >
           <img
             src="images/cactus.png"
             alt="Cactus"
             id="plantImage2"
             class="revealedImage"
             hidden
-          />
+          >
           <form id="plantQuestionForm2" class="questionForm">
             <input
               type="radio"
@@ -243,25 +244,25 @@
               name="plantQuestion2"
               value="suculenta"
               required
-            />
+            >
             <label for="plantAnswer2.1" class="answer">Suculenta</label>
-            <br />
+            <br>
             <input
               type="radio"
               id="plantAnswer2.2"
               name="plantQuestion2"
               value="agave"
-            />
+            >
             <label for="plantAnswer2.2" class="answer">Agave</label>
-            <br />
+            <br>
             <input
               type="radio"
               id="plantAnswer2.3"
               name="plantQuestion2"
               value="cactus"
-            />
+            >
             <label for="plantAnswer2.3" class="answer">Cactus</label>
-            <br />
+            <br>
             <p
               class="message"
               id="rightPlantAnswer2"
@@ -281,14 +282,14 @@
             alt="Silueta de una planta de lavanda"
             id="plantSilhouette3"
             class="silhouette"
-          />
+          >
           <img
             src="images/lavanda.png"
             alt="Lavanda"
             id="plantImage3"
             class="revealedImage"
             hidden
-          />
+          >
           <form id="plantQuestionForm3" class="questionForm">
             <input
               type="radio"
@@ -296,25 +297,25 @@
               name="plantQuestion3"
               value="menta"
               required
-            />
+            >
             <label for="plantAnswer3.1" class="answer">Menta</label>
-            <br />
+            <br>
             <input
               type="radio"
               id="plantAnswer3.2"
               name="plantQuestion3"
               value="lavanda"
-            />
+            >
             <label for="plantAnswer3.2" class="answer">Lavanda</label>
-            <br />
+            <br>
             <input
               type="radio"
               id="plantAnswer3.3"
               name="plantQuestion3"
               value="manzanilla"
-            />
+            >
             <label for="plantAnswer3.3" class="answer">Manzanilla</label>
-            <br />
+            <br>
             <p
               class="message"
               id="rightPlantAnswer3"
@@ -326,9 +327,9 @@
             </button>
           </form>
         </section>
-      </section>
+      </div>
 
-      <section id="finish" class="card" hidden>
+      <div id="finish" class="card" hidden>
         <p>
           + <span id="correctCount">0</span>
           <span id="correctLabel">Correctas</span>
@@ -340,7 +341,7 @@
         <p id="playerName"></p>
         <p>Tu puntaje total es <span id="totalScore">0</span></p>
         <button id="buttonRestart" type="button" class="button">Volver a jugar</button>
-      </section>
+      </div>
     </main>
     <script src="script.js" defer></script>
   </body>
