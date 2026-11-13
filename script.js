@@ -352,11 +352,13 @@ function setupQuestion(
     );
     const isCorrect = selectedAnswer.value === correctValue;
 
+    correctLabel.classList.add("correct-answer");
     const boldAnswer = document.createElement("strong");
     boldAnswer.textContent = correctLabel.textContent;
     correctLabel.replaceChildren(boldAnswer);
 
     if (!isCorrect) {
+      selectedLabel.classList.add("incorrect-answer");
       const crossedAnswer = document.createElement("del");
       crossedAnswer.textContent = selectedLabel.textContent;
       selectedLabel.replaceChildren(crossedAnswer);
@@ -471,6 +473,7 @@ document.getElementById("buttonRestart").addEventListener("click", function () {
     form.querySelector('button[type="submit"]').textContent = "Enviar";
     form.querySelectorAll("label").forEach(function (label) {
       label.textContent = label.textContent;
+      label.classList.remove("correct-answer", "incorrect-answer");
     });
     const feedback = form.querySelector(".message");
     feedback.textContent = "";

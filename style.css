@@ -18,12 +18,10 @@
   --font-size-medium: 20px;
   --font-size-small: 15px;
   --font-size-large: 30px;
-  --font-size-button-hover: 18px;
-  --font-size-next-button-hover: 25px;
+  --font-size-button-hover: 17px;
   --font-weight-bold: bold;
   --font-weight-semibold: 600;
   --text-shadow-glow: 1px 1px 30px;
-  --text-shadow-error: 3px 3px 10px;
   --text-transform-button: uppercase;
 }
 
@@ -52,18 +50,21 @@ body {
   font-family: var(--font-family-main);
 }
 
-/* ...
-html,
-body {
-  width: 100%;
-  color: white;
-  background-color: #000000;
-}3
-*/
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 /* 4. Typography ________________________________________ */
 
-section.welcome {
+.welcome {
   text-align: center;
   font-weight: var(--font-weight-semibold);
 }
@@ -100,30 +101,18 @@ h2 {
 }
 
 #greetingMessage {
-  margin-bottom: 20px;
+  margin: 40px 0;
 }
-
 
 #animals h2 {
   font-size: var(--font-size-small);
 }
 
 p.message {
-  font-size: var(--font-size-medium);
+  font-size: var(--font-size-small);
   font-weight: var(--font-weight-bold);
 }
-/*
-.questionForm p.message {
-  font-size: var(--font-size-small);
-  margin-top: 5px;
-}
 
-p.error {
-  font-size: var(--font-size-small);
-  color: var(--color-red);
-  text-shadow: var(--text-shadow-error) var(--color-red);
-}
-*/
 section.first p.message {
   color: var(--color-blue);
   text-shadow: var(--text-shadow-glow) var(--color-blue);
@@ -146,18 +135,26 @@ section.third p.message {
   text-shadow: var(--text-shadow-glow) var(--color-green);
 }
 
-#finish {
-  /* display: flex; */
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  text-align: center;
+#finish p.score-count {
+  color: var(--color-white);
+  font-size: var(--font-size-small);
+  text-shadow: none;
 }
-/*
-#buttonNext3,
-#buttonNextPlant3 {
-  font-size: var(--font-size-medium);
+
+#finish p.score-count:first-of-type {
+  margin-top: 30px;
+}
+
+#finish p.score-count:nth-of-type(2) {
+  margin-bottom: 30px;
+}
+
+#finish p:last-of-type {
+  margin-bottom: 60px;
+}
+
+#finish {
+  text-align: center;
 }
 
 #timer {
@@ -168,7 +165,6 @@ section.third p.message {
   text-align: center;
   margin: 3px;
 }
-*/
 
 /* 5. Layout _____________________________________________ */
 
@@ -188,13 +184,6 @@ header img.logo {
   margin: 0 auto 30px auto;
 }
 
-#greeting {
-  /* display: flex; */
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
 img {
   height: 150px;
   margin-left: 15%;
@@ -211,11 +200,16 @@ img {
 #animals img.revealedImage[hidden] {
   visibility: hidden;
 }
-/*
-section.card {
+
+.first.card,
+.second.card,
+.third.card {
+  position: relative;
+}
+
+.card {
   border-radius: 10px;
   padding: 40px;
-  margin: 20px 30px;
   width: 240px;
   height: 500px;
   margin: 25px auto;
@@ -226,33 +220,30 @@ section.card {
   display: inline-block;
 }
 
-.buttonSection {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-*/
-
 /* 6. Components ________________________________________ */
-/*
-section.welcome {
+
+.welcome {
   border: 2px var(--color-orange) solid;
   box-shadow: 0 0 15px 5px var(--color-orange);
+}
+
+.box {
+  width: 180px;
+  height: 35px;
+  border-radius: 5px;
+}
+
+#welcomeForm .box {
+  display: block;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 72px;
 }
 
 #greeting {
   border: 2px var(--color-yellow) solid;
   box-shadow: 0 0 15px 5px var(--color-yellow);
-}
-
-input[type="radio"] {
-  appearance: none;
-  background-color: #ffffff;
-  margin: 10px 10px 0 0;
-  width: 12px;
-  height: 12px;
-  border: 1px solid #ffffff;
-  border-radius: 50%;
 }
 
 section.first {
@@ -275,36 +266,36 @@ section.third {
   box-shadow: 0 0 15px 5px var(--color-green);
 }
 
-.box {
-  width: 180px;
-  height: 35px;
-  border-radius: 5px;
+input[type="radio"] {
+  appearance: none;
+  background-color: #ffffff;
+  margin: 10px 10px 0 0;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
 }
 
-#welcomeForm .box {
-  display: block;
+.button {
   position: relative;
   left: 50%;
   transform: translateX(-50%);
-  margin-top: 72px;
-}*/
-
-.button {
   margin-top: 30px;
   border-style: none;
   border-radius: 5px;
-  height: 32px;
-  width: 150px;
+  height: 35px;
+  width: 160px;
   border: 1px #ffffff solid;
 }
 
 .questionForm .button {
   display: block;
-  margin-left: auto;
-  margin-right: auto;
+  position: absolute;
+  bottom: 40px;
+  margin: 0;
 }
 
-section.welcome button {
+#welcome button {
   color: var(--color-white);
   background-color: var(--color-orange);
   box-shadow: 0 0 7px 3px var(--color-orange);
@@ -338,39 +329,30 @@ section.third button {
   color: var(--color-white);
   background-color: var(--color-green);
   box-shadow: 0 0 7px 3px var(--color-green);
-  margin-top: 12px;
+  margin-top: 0;
 }
-
-/*
-#buttonNext3,
-#buttonNextPlant3 {
-  height: 40px;
-  width: 180px;
-}
-*/
 
 /* 7. States _____________________________________________ */
-/*.button:hover {
+.button:hover {
   font-size: var(--font-size-button-hover);
-  height: 38px;
-  width: 120px;
+  height: 40px;
+  width: 170px;
 }
 
-label.answer:hover {
-  font-size: var(--font-size-medium);
+form.questionForm:not([data-answered="true"]) label.answer:hover {
   font-weight: var(--font-weight-semibold);
   padding: 8px;
 }
 
-input[type="radio"]:hover {
-  background-color: #ffffff;
-  width: 18px;
-  height: 18px;
+form.questionForm:not([data-answered="true"]) input[type="radio"]:not(:checked):hover {
+  background-color: var(--color-white);
+  width: 15px;
+  height: 15px;
 }
 
 input[type="radio"]:checked {
-  box-shadow: 3px 3px 10px var(--color-blue);
-  padding: 8px;
+  width: 15px;
+  height: 15px;
 }
 
 input[type="radio"]:checked + label {
@@ -379,17 +361,17 @@ input[type="radio"]:checked + label {
   padding: 8px;
 }
 
-section.first label.answer:hover {
+section.first form.questionForm:not([data-answered="true"]) label.answer:hover {
   text-shadow: 3px 3px 10px var(--color-blue);
 }
 
-section.first input[type="radio"]:hover {
+section.first form.questionForm:not([data-answered="true"]) input[type="radio"]:hover {
   box-shadow: 3px 3px 10px var(--color-blue);
 }
 
 section.first input[type="radio"]:checked {
   background-color: var(--color-blue);
-  text-shadow: 3px 3px 10px var(--color-blue);
+  box-shadow: 3px 3px 10px var(--color-blue);
 }
 
 section.first input[type="radio"]:checked + label {
@@ -397,17 +379,17 @@ section.first input[type="radio"]:checked + label {
   text-shadow: 3px 3px 10px var(--color-blue);
 }
 
-section.second label.answer:hover {
+section.second form.questionForm:not([data-answered="true"]) label.answer:hover {
   text-shadow: 3px 3px 10px var(--color-purple);
 }
 
-section.second input[type="radio"]:hover {
+section.second form.questionForm:not([data-answered="true"]) input[type="radio"]:hover {
   box-shadow: 3px 3px 10px var(--color-purple);
 }
 
 section.second input[type="radio"]:checked {
   background-color: var(--color-purple);
-  text-shadow: 3px 3px 10px var(--color-purple);
+  box-shadow: 3px 3px 10px var(--color-purple);
 }
 
 section.second input[type="radio"]:checked + label {
@@ -415,35 +397,74 @@ section.second input[type="radio"]:checked + label {
   text-shadow: 3px 3px 10px var(--color-purple);
 }
 
-section.third label.answer:hover {
+section.third form.questionForm:not([data-answered="true"]) label.answer:hover {
   text-shadow: 3px 3px 10px var(--color-pink);
 }
 
-section.third input[type="radio"]:hover {
+section.third form.questionForm:not([data-answered="true"]) input[type="radio"]:hover {
   box-shadow: 3px 3px 10px var(--color-pink);
 }
 
 section.third input[type="radio"]:checked {
   background-color: var(--color-pink);
-  text-shadow: 3px 3px 10px var(--color-pink);
+  box-shadow: 3px 3px 10px var(--color-pink);
 }
 
 section.third input[type="radio"]:checked + label {
   color: var(--color-pink);
   text-shadow: 3px 3px 10px var(--color-pink);
 }
-*/
 
-/* These IDs are not used by the current HTML.
-#buttonNext3:hover,
-#buttonNextPlant3:hover {
-  height: 48px;
-  width: 220px;
+section.first label.answer.correct-answer {
+  color: var(--color-blue);
 }
 
-.hide {
-  display: none;
+section.first input[type="radio"]:checked + label.incorrect-answer {
+  color: var(--color-white);
+  text-shadow: none;
 }
-*/
+
+section.first label.incorrect-answer del {
+  text-decoration-color: var(--color-blue);
+  text-decoration-thickness: 4px;
+}
+
+section.second label.answer.correct-answer {
+  color: var(--color-purple);
+}
+
+section.second input[type="radio"]:checked + label.incorrect-answer {
+  color: var(--color-white);
+  text-shadow: none;
+}
+
+section.second label.incorrect-answer del {
+  text-decoration-color: var(--color-purple);
+  text-decoration-thickness: 4px;
+}
+
+section.third label.answer.correct-answer {
+  color: var(--color-pink);
+}
+
+section.third input[type="radio"]:checked + label.incorrect-answer {
+  color: var(--color-white);
+  text-shadow: none;
+}
+
+section.third label.incorrect-answer del {
+  text-decoration-color: var(--color-pink);
+  text-decoration-thickness: 4px;
+}
 
 /* 8. Responsive _________________________________________ */
+@media (max-width: 600px) {
+  header {
+    margin-top: 10px;
+  }
+
+  header img.logo {
+    width: 190px;
+    height: 90px;
+  }
+}

@@ -37,7 +37,8 @@ Follow the original Laboratoria project brief one hito at a time, while preservi
 2. **Hito 2 — complete:** add the welcome/name flow, greeting, third animal question, right/wrong feedback, correct/incorrect answer formatting, next-question flow, and replay. Keep CSS inactive.
 3. **Hito 3 — complete:** add category selection, plant questions and images, answer feedback, correct/incorrect counts, total score, and replay.
    **Hito 3.1 — complete:** style the active app screens and elements while keeping rules for later milestones commented. The CSS work was guided by Etelbina using the prototype and screen shots.
-4. **Hito 4:** add any remaining original features, such as the timer, only if they fit the agreed scope.
+4. **Hito 4 — complete:** add a 30-second countdown that starts with the first question, stops when the last answer is submitted, opens results when time expires, and resets for replay.
+   **Hito 4.1 — complete:** style the remaining active project elements and adjust the logo for phone screens.
 
 Revisit the exact acceptance criteria with Etelbina before starting each hito; do not assume every original brief feature must be added.
 
@@ -53,6 +54,9 @@ Revisit the exact acceptance criteria with Etelbina before starting each hito; d
 - Hito 3 HTML and JavaScript are implemented. Both categories have three questions; plant questions show silhouettes before answering and reveal the full image after answering. The last question button changes to Ver puntaje, then opens the shared results screen. Results count correct and incorrect answers and calculate total as correct minus incorrect.
 - Hito 3.1 CSS is complete and linked from `index.html`. CSS rules for elements reserved for later milestones remain commented. The reference screen shots are in `images/Trivia screen shots.png`.
 - Hito 3.1 was committed and pushed to `ia-in-the-loop-version` as `c2ca862` (`Complete Hito 3.1 CSS styling`).
+- Hito 4 HTML, including the timer element and visually hidden page heading, was committed locally as `422c238` (`Complete Hito 4 validated HTML`).
+- Hito 4 timer behavior was committed locally as `b4ea086` (`Timer added`). The countdown is 30 seconds and shares the results/replay flow across both categories.
+- Hito 4.1 CSS is complete locally. Its styling support includes score-count classes in the results HTML and correct/incorrect answer classes managed by JavaScript; the final Hito 4.1 commit is pending.
 
 ## Continuity
 
