@@ -1,0 +1,127 @@
+{
+  "categories": [
+    {
+      "id": "animals",
+      "name": "Animales",
+      "questions": [
+        {
+          "number": 1,
+          "text": "Vuelo de noche, duermo de día y nunca verás plumas, en el ala mía. ¿Quién soy?",
+          "options": [
+            { "value": "pinguino", "text": "Pingüino" },
+            { "value": "murcielago", "text": "Murciélago" },
+            { "value": "gato", "text": "Gato" }
+          ],
+          "correctAnswer": "murcielago",
+          "images": {
+            "beforeAnswer": null,
+            "afterAnswer": {
+              "src": "images/murcielago.png",
+              "alt": "Murciélago"
+            }
+          }
+        },
+        {
+          "number": 2,
+          "text": "Canto en la orilla, vivo en el agua, no soy pescado ni soy cigarra. ¿Quién soy?",
+          "options": [
+            { "value": "perro", "text": "Perro" },
+            { "value": "gallina", "text": "Gallina" },
+            { "value": "rana", "text": "Rana" }
+          ],
+          "correctAnswer": "rana",
+          "images": {
+            "beforeAnswer": null,
+            "afterAnswer": {
+              "src": "images/rana.png",
+              "alt": "Rana"
+            }
+          }
+        },
+        {
+          "number": 3,
+          "text": "Tengo grandes orejas y trompa, me gusta comer hojas y bañar mi dura piel. ¿Quién soy?",
+          "options": [
+            { "value": "elefante", "text": "Elefante" },
+            { "value": "hipopotamo", "text": "Hipopótamo" },
+            { "value": "jirafa", "text": "Jirafa" }
+          ],
+          "correctAnswer": "elefante",
+          "images": {
+            "beforeAnswer": null,
+            "afterAnswer": {
+              "src": "images/elefante.png",
+              "alt": "Elefante"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "plants",
+      "name": "Plantas",
+      "questions": [
+        {
+          "number": 1,
+          "text": "¿Qué planta es?",
+          "options": [
+            { "value": "tulipan", "text": "Tulipán" },
+            { "value": "gardenia", "text": "Gardenia" },
+            { "value": "rosa", "text": "Rosa" }
+          ],
+          "correctAnswer": "tulipan",
+          "images": {
+            "beforeAnswer": {
+              "src": "images/tulipan_silueta.png",
+              "alt": "Silueta de un tulipán"
+            },
+            "afterAnswer": {
+              "src": "images/tulipan.png",
+              "alt": "Tulipán"
+            }
+          }
+        },
+        {
+          "number": 2,
+          "text": "¿Qué planta es?",
+          "options": [
+            { "value": "suculenta", "text": "Suculenta" },
+            { "value": "agave", "text": "Agave" },
+            { "value": "cactus", "text": "Cactus" }
+          ],
+          "correctAnswer": "cactus",
+          "images": {
+            "beforeAnswer": {
+              "src": "images/cactus_silueta.png",
+              "alt": "Silueta de un cactus"
+            },
+            "afterAnswer": {
+              "src": "images/cactus.png",
+              "alt": "Cactus"
+            }
+          }
+        },
+        {
+          "number": 3,
+          "text": "¿Qué planta es?",
+          "options": [
+            { "value": "menta", "text": "Menta" },
+            { "value": "lavanda", "text": "Lavanda" },
+            { "value": "manzanilla", "text": "Manzanilla" }
+          ],
+          "correctAnswer": "lavanda",
+          "images": {
+            "beforeAnswer": {
+              "src": "images/lavanda_silueta.png",
+              "alt": "Silueta de una planta de lavanda"
+            },
+            "afterAnswer": {
+              "src": "images/lavanda.png",
+              "alt": "Lavanda"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

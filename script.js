@@ -241,7 +241,7 @@
 //   return false;
 // }
 
-// Hito 4: add a shared countdown to the existing quiz and results flow.
+// Hito 4: load questions from JSON and preserve the existing quiz flow.
 const welcomeForm = document.getElementById("welcomeForm");
 const nameInput = document.getElementById("name");
 const welcomeScreen = document.getElementById("welcome");
@@ -257,6 +257,18 @@ let correctAnswers = 0;
 let incorrectAnswers = 0;
 let secondsRemaining = timerLength;
 let timerInterval = null;
+
+const questionsPromise = fetch("questionss.json")
+  .then(function (response) {
+    if (!response.ok) {
+      throw new Error("The questions file could not be loaded.");
+    }
+    return response.json();
+  })
+  .catch(function (error) {
+    console.error("Could not load questionss.json:", error);
+    return null;
+  });
 
 function updateTimerDisplay() {
   timerDisplay.textContent = "Tiempo restante: " + secondsRemaining + " s.";
@@ -290,71 +302,200 @@ function startTimer() {
   }, 1000);
 }
 
+nameInput.addEventListener("input", function () {
+  nameInput.setCustomValidity("");
+});
+
 welcomeForm.addEventListener("submit", function (event) {
   event.preventDefault();
-  greetingMessage.textContent = "¡Hola, " + nameInput.value.trim() + "!";
+  const playerName = nameInput.value.trim();
+
+  if (playerName === "") {
+    nameInput.value = "";
+    nameInput.setCustomValidity("Ingresa un nombre válido.");
+    nameInput.reportValidity();
+    return;
+  }
+
+  nameInput.setCustomValidity("");
+  greetingMessage.textContent = "¡Hola, " + playerName + "!";
   welcomeScreen.hidden = true;
   greetingScreen.hidden = false;
 });
 
 document.getElementById("buttonAnimals").addEventListener("click", function () {
-  greetingScreen.hidden = true;
-  animalsScreen.hidden = false;
-  startTimer();
+  startCategory("animals");
 });
 
 document.getElementById("buttonPlants").addEventListener("click", function () {
-  greetingScreen.hidden = true;
-  plantsScreen.hidden = false;
-  startTimer();
+  startCategory("plants");
 });
 
-function setupQuestion(
-  formId,
-  correctValue,
-  correctAnswer,
-  nextScreenId,
-  revealedImageId,
-  silhouetteId,
-  isLastQuestion
+function startCategory(categoryId) {
+  questionsPromise.then(function (data) {
+    const category = data
+      ? data.categories.find(function (item) {
+          return item.id === categoryId;
+        })
+      : null;
+    const categoryScreen = document.getElementById(categoryId);
+
+    if (!category || category.questions.length === 0) {
+      greetingMessage.textContent = "No se pudieron cargar las preguntas.";
+      return;
+    }
+
+    renderCategory(category, categoryScreen);
+    greetingScreen.hidden = true;
+    categoryScreen.hidden = false;
+    startTimer();
+  });
+}
+
+function renderCategory(category, categoryScreen) {
+  categoryScreen.replaceChildren();
+  const questionStyles = ["first", "second", "third"];
+
+  category.questions.forEach(function (question, questionIndex) {
+    const questionCard = document.createElement("section");
+    questionCard.id = category.id + "-question-" + question.number;
+    questionCard.classList.add(
+      questionStyles[questionIndex % questionStyles.length],
+      "card"
+    );
+    questionCard.hidden = questionIndex !== 0;
+
+    if (category.id === "plants") {
+      questionCard.classList.add("plant");
+    }
+
+    const heading = document.createElement("h2");
+    heading.textContent = question.number + ". " + question.text;
+    questionCard.appendChild(heading);
+
+    let silhouette = null;
+    if (question.images.beforeAnswer) {
+      silhouette = createQuestionImage(
+        question.images.beforeAnswer,
+        "silhouette"
+      );
+      questionCard.appendChild(silhouette);
+    }
+
+    let revealedImage = null;
+    if (question.images.afterAnswer) {
+      revealedImage = createQuestionImage(
+        question.images.afterAnswer,
+        "revealedImage"
+      );
+      revealedImage.hidden = true;
+      questionCard.appendChild(revealedImage);
+    }
+
+    const form = createQuestionForm(
+      category,
+      question,
+      questionCard,
+      questionIndex,
+      categoryScreen,
+      revealedImage,
+      silhouette
+    );
+    questionCard.appendChild(form);
+    categoryScreen.appendChild(questionCard);
+  });
+}
+
+function createQuestionImage(imageData, className) {
+  const image = document.createElement("img");
+  image.src = imageData.src;
+  image.alt = imageData.alt;
+  image.classList.add(className);
+  return image;
+}
+
+function createQuestionForm(
+  category,
+  question,
+  questionCard,
+  questionIndex,
+  categoryScreen,
+  revealedImage,
+  silhouette
 ) {
-  const form = document.getElementById(formId);
-  const button = form.querySelector('button[type="submit"]');
-  const feedback = form.querySelector(".message");
-  const revealedImage = document.getElementById(revealedImageId);
-  const silhouette = silhouetteId
-    ? document.getElementById(silhouetteId)
-    : null;
+  const form = document.createElement("form");
+  form.id = category.id + "-question-form-" + question.number;
+  form.classList.add("questionForm");
+
+  question.options.forEach(function (option, optionIndex) {
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.id =
+      category.id + "-answer-" + question.number + "-" + (optionIndex + 1);
+    radio.name = category.id + "-question-" + question.number;
+    radio.value = option.value;
+    radio.required = optionIndex === 0;
+
+    const label = document.createElement("label");
+    label.htmlFor = radio.id;
+    label.classList.add("answer");
+    label.textContent = option.text;
+
+    form.append(radio, label, document.createElement("br"));
+  });
+
+  const feedback = document.createElement("p");
+  feedback.id = category.id + "-feedback-" + question.number;
+  feedback.classList.add("message");
+  feedback.setAttribute("aria-live", "polite");
+  feedback.hidden = true;
+  form.appendChild(feedback);
+
+  const button = document.createElement("button");
+  button.type = "submit";
+  button.classList.add("button");
+  button.textContent = "Enviar";
+  form.appendChild(button);
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
 
     if (form.dataset.answered === "true") {
-      form.closest("section").hidden = true;
-      document.getElementById(nextScreenId).hidden = false;
+      questionCard.hidden = true;
 
-      if (isLastQuestion) {
+      if (questionIndex === category.questions.length - 1) {
         resetTimer();
         showResults();
+      } else {
+        categoryScreen.children[questionIndex + 1].hidden = false;
       }
       return;
     }
 
     const selectedAnswer = form.querySelector('input[type="radio"]:checked');
-    const correctInput = form.querySelector(
-      'input[value="' + correctValue + '"]'
+    const correctOption = question.options.find(function (option) {
+      return option.value === question.correctAnswer;
+    });
+    const correctInput = Array.from(
+      form.querySelectorAll('input[type="radio"]')
+    ).find(function (input) {
+      return input.value === question.correctAnswer;
+    });
+    const correctLabel = Array.from(form.querySelectorAll("label")).find(
+      function (item) {
+        return item.htmlFor === correctInput.id;
+      }
     );
-    const correctLabel = form.querySelector(
-      'label[for="' + correctInput.id + '"]'
+    const selectedLabel = Array.from(form.querySelectorAll("label")).find(
+      function (item) {
+        return item.htmlFor === selectedAnswer.id;
+      }
     );
-    const selectedLabel = form.querySelector(
-      'label[for="' + selectedAnswer.id + '"]'
-    );
-    const isCorrect = selectedAnswer.value === correctValue;
+    const isCorrect = selectedAnswer.value === question.correctAnswer;
 
     correctLabel.classList.add("correct-answer");
     const boldAnswer = document.createElement("strong");
-    boldAnswer.textContent = correctLabel.textContent;
+    boldAnswer.textContent = correctOption.text;
     correctLabel.replaceChildren(boldAnswer);
 
     if (!isCorrect) {
@@ -367,15 +508,20 @@ function setupQuestion(
       correctAnswers++;
     }
 
-    const result = isCorrect ? "Correcto. " : "Incorrecto. ";
-    feedback.textContent = result + "La respuesta correcta es: " + correctAnswer;
+    feedback.textContent =
+      (isCorrect ? "Correcto. " : "Incorrecto. ") +
+      "La respuesta correcta es: " +
+      correctOption.text;
     feedback.hidden = false;
-    revealedImage.hidden = false;
 
+    if (revealedImage) {
+      revealedImage.hidden = false;
+    }
     if (silhouette) {
       silhouette.hidden = true;
     }
 
+    const isLastQuestion = questionIndex === category.questions.length - 1;
     button.textContent = isLastQuestion ? "Ver puntaje" : "Siguiente";
     form.dataset.answered = "true";
 
@@ -383,62 +529,9 @@ function setupQuestion(
       stopTimer();
     }
   });
-}
 
-setupQuestion(
-  "questionForm1",
-  "murcielago",
-  "Murciélago",
-  "second",
-  "animalImage1",
-  null,
-  false
-);
-setupQuestion(
-  "questionForm2",
-  "rana",
-  "Rana",
-  "third",
-  "animalImage2",
-  null,
-  false
-);
-setupQuestion(
-  "questionForm3",
-  "elefante",
-  "Elefante",
-  "finish",
-  "animalImage3",
-  null,
-  true
-);
-setupQuestion(
-  "plantQuestionForm1",
-  "tulipan",
-  "Tulipán",
-  "secondPlant",
-  "plantImage1",
-  "plantSilhouette1",
-  false
-);
-setupQuestion(
-  "plantQuestionForm2",
-  "cactus",
-  "Cactus",
-  "thirdPlant",
-  "plantImage2",
-  "plantSilhouette2",
-  false
-);
-setupQuestion(
-  "plantQuestionForm3",
-  "lavanda",
-  "Lavanda",
-  "finish",
-  "plantImage3",
-  "plantSilhouette3",
-  true
-);
+  return form;
+}
 
 function showResults() {
   animalsScreen.hidden = true;
@@ -452,64 +545,22 @@ function showResults() {
     incorrectAnswers === 1 ? "Incorrecta" : "Incorrectas";
   document.getElementById("playerName").textContent =
     "¡" + nameInput.value.trim().toUpperCase() + "!";
-  document.getElementById("totalScore").textContent =
-    correctAnswers - incorrectAnswers;
+  document.getElementById("totalScore").textContent = correctAnswers;
 }
 
 document.getElementById("buttonRestart").addEventListener("click", function () {
   resetTimer();
-
-  [
-    "questionForm1",
-    "questionForm2",
-    "questionForm3",
-    "plantQuestionForm1",
-    "plantQuestionForm2",
-    "plantQuestionForm3",
-  ].forEach(function (id) {
-    const form = document.getElementById(id);
-    form.reset();
-    form.dataset.answered = "false";
-    form.querySelector('button[type="submit"]').textContent = "Enviar";
-    form.querySelectorAll("label").forEach(function (label) {
-      label.textContent = label.textContent;
-      label.classList.remove("correct-answer", "incorrect-answer");
-    });
-    const feedback = form.querySelector(".message");
-    feedback.textContent = "";
-    feedback.hidden = true;
-  });
-
-  [
-    "animalImage1",
-    "animalImage2",
-    "animalImage3",
-    "plantImage1",
-    "plantImage2",
-    "plantImage3",
-  ].forEach(function (id) {
-    document.getElementById(id).hidden = true;
-  });
-  ["plantSilhouette1", "plantSilhouette2", "plantSilhouette3"].forEach(
-    function (id) {
-      document.getElementById(id).hidden = false;
-    }
-  );
-
-  ["first", "firstPlant"].forEach(function (id) {
-    document.getElementById(id).hidden = false;
-  });
-  ["second", "third", "secondPlant", "thirdPlant"].forEach(function (id) {
-    document.getElementById(id).hidden = true;
-  });
-
   correctAnswers = 0;
   incorrectAnswers = 0;
-  finishScreen.hidden = true;
+  animalsScreen.replaceChildren();
+  plantsScreen.replaceChildren();
   animalsScreen.hidden = true;
   plantsScreen.hidden = true;
+  finishScreen.hidden = true;
   greetingScreen.hidden = true;
   welcomeScreen.hidden = false;
+  greetingMessage.textContent = "";
   nameInput.value = "";
+  nameInput.setCustomValidity("");
   nameInput.focus();
 });
