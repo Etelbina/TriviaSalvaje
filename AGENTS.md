@@ -39,6 +39,7 @@ Follow the original Laboratoria project brief one hito at a time, while preservi
    **Hito 3.1 — complete:** style the active app screens and elements while keeping rules for later milestones commented. The CSS work was guided by Etelbina using the prototype and screen shots.
 4. **Hito 4 — complete:** add a 30-second countdown that starts with the first question, stops when the last answer is submitted, opens results when time expires, and resets for replay.
    **Hito 4.1 — complete:** style the remaining active project elements and adjust the logo for phone screens.
+5. **Deployment — next:** agree on the deployment target and acceptance criteria, then publish the static app.
 
 Revisit the exact acceptance criteria with Etelbina before starting each hito; do not assume every original brief feature must be added.
 
@@ -56,9 +57,13 @@ Revisit the exact acceptance criteria with Etelbina before starting each hito; d
 - Hito 3.1 was committed and pushed to `ia-in-the-loop-version` as `c2ca862` (`Complete Hito 3.1 CSS styling`).
 - Hito 4 HTML, including the timer element and visually hidden page heading, was committed locally as `422c238` (`Complete Hito 4 validated HTML`).
 - Hito 4 timer behavior was committed locally as `b4ea086` (`Timer added`). The countdown is 30 seconds and shares the results/replay flow across both categories.
-- Hito 4.1 CSS is complete locally. Its styling support includes score-count classes in the results HTML and correct/incorrect answer classes managed by JavaScript; the final Hito 4.1 commit is pending.
+- Hito 4.1 CSS was committed locally as `b4a67d8` (`Complete Hito 4.1 CSS styling`).
+- The question data refactor uses `questionss.json` as the source for both categories and renders question cards from its arrays while preserving the existing CSS class hooks. It was committed locally as `34188a1` (`Render quiz questions from JSON`).
+- Deployment is the next milestone; the hosting target and acceptance criteria still need to be agreed.
 
 ## Continuity
 
 - A new Codex chat opened in this project should read this file first.
 - For the full transcript of an earlier Codex CLI conversation, use `codex resume`; this file preserves project instructions and status, not every past message.
+- Current handoff (2026-11-25): Hito 4.1 and the `questionss.json` refactor are committed locally. The current session is preparing a commit with the latest explanatory-comment cleanup in `script.js`, VS Code Chrome launch settings in `.vscode/`, and the supplied `images/Trivia screen shots.png` reference. Do not include `.DS_Store`. Push is intentionally the next user-directed step.
+- Next milestone: deployment. First agree on hosting target and acceptance criteria; the app is a static HTML/CSS/JavaScript project and has not been deployed as part of this milestone yet.
