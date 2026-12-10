@@ -1,4 +1,3 @@
-// Declaracion de todas las constantes traidas desde el DOM usando su ID
 const welcomeForm = document.getElementById("welcomeForm");
 const nameInput = document.getElementById("name");
 const welcomeScreen = document.getElementById("welcome");
@@ -10,36 +9,24 @@ const finishScreen = document.getElementById("finish");
 const timerDisplay = document.getElementById("timer");
 const timerLength = 30;
 
-// declaracion de las variables
 let correctAnswers = 0;
 let incorrectAnswers = 0;
 let secondsRemaining = timerLength;
 let timerInterval = null;
 
-/**
- * Esta funcion trae el archivo JSON
- * @param {} - which comes from questionss.json
- */// declaracion de la constante, llamada a la funcion fetch con el parametro del documento json
-const questionsPromise = fetch("questionss.json")
-// declaracion del metodo then con el callback function con response como parametro
-  .then(function (response) { // response es el paquete HTTP
-    if (!response.ok) { // si response no tiene la propiedad ok
-      // regresa un error personalizado
+const questionsPromise = fetch("questions.json")
+  .then(function (response) {
+    if (!response.ok) {
       throw new Error("The questions file could not be loaded.");
     }
-    // si fue ok entonces retorna response
-    return response.json(); // aqui se parsea el paquete HTTP a objeto JS
+    return response.json();
   })
-  // aqui se cacha el error
-  .catch(function (error) { // esta es la sintaxis del callback de una funcion anonima
-    console.error("Could not load questionss.json:", error); // se envia el error a la consola
-    return null; // retorna null para que no se rompa
+  .catch(function (error) {
+    console.error("Could not load questions.json:", error);
+    return null;
   });
 
-// declaracion de funcion
 function updateTimerDisplay() {
-  // trae el elemento timerDisplay que fue declarado al inicio con el ID
-  // .textContent escribe el texto en el node
   timerDisplay.textContent = "Tiempo restante: " + secondsRemaining + " s.";
 }
 
